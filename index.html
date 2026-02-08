@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlobalConvert | Modern Currency Converter</title>
+    <meta name="description" content="A premium, modern currency converter with real-time exchange rates and glassmorphism design." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="bg-decoration">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+      <header class="header">
+        <div class="logo">
+            <i data-lucide="refresh-cw" class="logo-icon"></i>
+            <h1>GlobalConvert</h1>
+        </div>
+        <p class="subtitle">Exchange rates updated in real-time</p>
+      </header>
+
+      <div class="converter-card">
+        <form id="converter-form">
+          <div class="input-section">
+            <div class="form-group amount-group">
+              <label for="amount">Amount</label>
+              <div class="input-wrapper">
+                <i data-lucide="circle-dollar-sign" class="input-icon"></i>
+                <input type="number" id="amount" placeholder="0.00" value="1" step="any" required />
+              </div>
+            </div>
+
+            <div class="currencies-grid">
+              <div class="form-group">
+                <label for="from-currency">From</label>
+                <div class="select-wrapper">
+                    <select id="from-currency">
+                        <!-- Currency options from API -->
+                    </select>
+                </div>
+              </div>
+
+              <div class="swap-container">
+                <button type="button" id="swap-btn" class="swap-btn" aria-label="Swap currencies">
+                    <i data-lucide="repeat" class="swap-icon"></i>
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label for="to-currency">To</label>
+                <div class="select-wrapper">
+                    <select id="to-currency">
+                        <!-- Currency options from API -->
+                    </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="convert-btn">
+            <span>Convert</span>
+            <i data-lucide="arrow-right" class="btn-icon"></i>
+          </button>
+        </form>
+
+        <div id="result-container" class="result-container">
+            <p class="result-label">Result</p>
+            <div id="result" class="result-value">--</div>
+            <p id="exchange-rate" class="exchange-rate-detail"></p>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+          <p>&copy; 2026 GlobalConvert. All rights reserved.</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
